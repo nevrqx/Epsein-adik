@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Физика Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Feather Icons (Lightweight SVG) -->
+    <script src="https://unpkg.com/feather-icons"></script>
+</head>
+
+<body class="protected-content">
+
+    <!-- Atmospheric Elements -->
+    <div class="noise-overlay"></div>
+    <div class="ambient-light orb-1"></div>
+    <div class="ambient-light orb-2"></div>
+
+    <main id="main-content">
+        <!-- Lectures View -->
+        <section id="lectures-view" class="visible">
+            <h1>Курс Физики</h1>
+            <ul class="lecture-list" id="lecture-list">
+                <!-- 1. Mechanics / Relativity -->
+                <li class="lecture-item" onclick="openLecture('relativity_galileo.js')">
+                    <div class="lecture-icon-box"><i data-feather="clock"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">§ 34. Преобразования Галилея</div>
+                        <div class="lecture-desc">Элементы теории относительности</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+
+                <!-- 2. Molecular Physics -->
+                <li class="lecture-item" onclick="openLecture('ideal_gases.js')">
+                    <div class="lecture-icon-box"><i data-feather="wind"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">Глава 8. МКТ идеальных газов</div>
+                        <div class="lecture-desc">Опытные законы, Уравнение Менделеева</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+                <li class="lecture-item" onclick="openLecture('basic_mkt_equation.js')">
+                    <div class="lecture-icon-box"><i data-feather="activity"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">§ 43. Основное уравнение МКТ</div>
+                        <div class="lecture-desc">Давление газа, средняя скорость</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+                <li class="lecture-item" onclick="openLecture('maxwell_distribution.js')">
+                    <div class="lecture-icon-box"><i data-feather="bar-chart-2"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">§ 44. Закон Максвелла</div>
+                        <div class="lecture-desc">Распределение молекул по скоростям</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+                <li class="lecture-item" onclick="openLecture('barometric_formula.js')">
+                    <div class="lecture-icon-box"><i data-feather="arrow-up-circle"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">§ 45. Барометрическая формула</div>
+                        <div class="lecture-desc">Распределение Больцмана</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+                <li class="lecture-item" onclick="openLecture('van_der_waals.js')">
+                    <div class="lecture-icon-box"><i data-feather="layers"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">§ 65. Ван-дер-Ваальс</div>
+                        <div class="lecture-desc">Реальные газы, изотермы</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+
+                <!-- 3. Thermodynamics -->
+                <li class="lecture-item" onclick="openLecture('thermodynamics.js')">
+                    <div class="lecture-icon-box"><i data-feather="thermometer"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">Лекция 10. Термодинамика</div>
+                        <div class="lecture-desc">Внутренняя энергия, энтропия</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+                <li class="lecture-item" onclick="openLecture('carnot_cycle.js')">
+                    <div class="lecture-icon-box"><i data-feather="refresh-cw"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">§ 73. Цикл Карно</div>
+                        <div class="lecture-desc">Идеальная тепловая машина, КПД</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+                <li class="lecture-item" onclick="openLecture('entropy_statistical.js')">
+                    <div class="lecture-icon-box"><i data-feather="shuffle"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">§ 75. Энтропия (Статистика)</div>
+                        <div class="lecture-desc">Вероятность состояния</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+
+                <!-- 4. Electromagnetism -->
+                <li class="lecture-item" onclick="openLecture('em_waves.js')">
+                    <div class="lecture-icon-box"><i data-feather="radio"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">14.2. Электромагнитные волны</div>
+                        <div class="lecture-desc">Уравнения Максвелла, Энергия</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+
+                <!-- 5. Quantum Physics / Optics -->
+                <li class="lecture-item" onclick="openLecture('thermal_radiation.js')">
+                    <div class="lecture-icon-box"><i data-feather="sun"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">Глава 19. Тепловое излучение</div>
+                        <div class="lecture-desc">Законы Стефана-Больцмана, Вина</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+                <li class="lecture-item" onclick="openLecture('photoeffect_laws_detailed.js')">
+                    <div class="lecture-icon-box"><i data-feather="zap"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">§ 68. Законы фотоэффекта</div>
+                        <div class="lecture-desc">Уравнение Эйнштейна, фотоэлементы</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+                <li class="lecture-item" onclick="openLecture('photoelectric_effect.js')">
+                    <div class="lecture-icon-box"><i data-feather="camera"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">§ 202. Фотоэффект</div>
+                        <div class="lecture-desc">Законы Столетова, виды</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+                <li class="lecture-item" onclick="openLecture('einstein_photoeffect.js')">
+                    <div class="lecture-icon-box"><i data-feather="cpu"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">§ 203. Уравнение Эйнштейна</div>
+                        <div class="lecture-desc">Квантовая теория, опыты</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+                <li class="lecture-item" onclick="openLecture('photon_properties.js')">
+                    <div class="lecture-icon-box"><i data-feather="disc"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">§ 205. Масса и импульс фотона</div>
+                        <div class="lecture-desc">Давление света, опыты Лебедева</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+                <li class="lecture-item" onclick="openLecture('compton_effect.js')">
+                    <div class="lecture-icon-box"><i data-feather="maximize-2"></i></div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">§ 206. Эффект Комптона</div>
+                        <div class="lecture-desc">Рассеяние фотонов</div>
+                    </div>
+                    <i data-feather="chevron-right" class="lecture-arrow"></i>
+                </li>
+            </ul>
+
+        </section>
+
+        <!-- Tasks View -->
+        <section id="tasks-view" class="hidden">
+            <h1 style="margin-bottom:16px;">Мой Прогресс</h1>
+
+            <div id="quiz-stats-display">
+                <!-- Injected by JS -->
+            </div>
+
+            <!-- Top Actions Grid -->
+            <div id="quiz-controls-row" class="quiz-controls-grid">
+                <!-- Work on Mistakes (Hidden by default) -->
+                <div id="btn-mistakes" class="lecture-item hidden" onclick="startMistakesQuiz()"
+                    style="background: rgba(239, 68, 68, 0.1); border-color: rgba(239, 68, 68, 0.3);">
+                    <div class="lecture-icon-box"
+                        style="color: #ef4444; background: rgba(239, 68, 68, 0.2); border-color: rgba(239, 68, 68, 0.3);">
+                        <i data-feather="alert-triangle"></i>
+                    </div>
+                    <div class="lecture-info">
+                        <div class="lecture-title" style="color:#fca5a5;">Ошибки</div>
+                        <div class="lecture-desc" style="color:#fecaca; font-size:12px;">Работа над ошибками</div>
+                    </div>
+                </div>
+
+                <!-- General Test Button -->
+                <div id="btn-blitz" class="lecture-item" onclick="openTask('blitz_quiz.js')"
+                    style="background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(147, 51, 234, 0.2)); border: 1px solid rgba(255,255,255,0.1);">
+                    <div class="lecture-icon-box"
+                        style="background: linear-gradient(135deg, #3b82f6, #9333ea); color: white; border: none;">
+                        <i data-feather="layers"></i>
+                    </div>
+                    <div class="lecture-info">
+                        <div class="lecture-title" style="color:white; font-weight:700;">Экзамен</div>
+                        <div class="lecture-desc" style="color:#e9d5ff; font-size:12px;">Проверка всех тем</div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="btn-pairs" class="lecture-item" onclick="openTask('formulas.js')"
+                style="background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(6, 182, 212, 0.15)); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 12px;">
+                <div class="lecture-icon-box"
+                    style="background: linear-gradient(135deg, #10b981, #06b6d4); color: white; border: none;">
+                    <i data-feather="grid"></i>
+                </div>
+                <div class="lecture-info">
+                    <div class="lecture-title" style="color:white; font-weight:700;">Тренажер формул</div>
+                    <div class="lecture-desc" style="color:#ccfbf1;">Игра "Найди пару"</div>
+                </div>
+                <i data-feather="play" class="lecture-arrow" style="color:white;"></i>
+            </div>
+
+            <!-- New Game Mode: True/False -->
+            <div id="btn-tf" class="lecture-item" onclick="openTask('true_false.js')"
+                style="background: linear-gradient(135deg, rgba(236, 72, 153, 0.15), rgba(244, 63, 94, 0.15)); border: 1px solid rgba(255,255,255,0.1); margin-bottom: 24px;">
+                <div class="lecture-icon-box"
+                    style="background: linear-gradient(135deg, #ec4899, #f43f5e); color: white; border: none;">
+                    <i data-feather="check-circle"></i>
+                </div>
+                <div class="lecture-info">
+                    <div class="lecture-title" style="color:white; font-weight:700;">Правда или Ложь</div>
+                    <div class="lecture-desc" style="color:#fce7f3;">Быстрый блиц</div>
+                </div>
+                <i data-feather="play" class="lecture-arrow" style="color:white;"></i>
+            </div>
+
+            <h2 style="font-size:20px; margin: 24px 0 16px 0;">Доступные тесты</h2>
+
+            <ul class="lecture-list">
+                <!-- 1. Mechanics -->
+                <li class="lecture-item" onclick="openTask('mechanics_quiz.js')">
+                    <div class="lecture-icon-box"
+                        style="color: var(--accent-blue); border-color: var(--accent-blue); background: rgba(59, 130, 246, 0.1);">
+                        <i data-feather="anchor"></i>
+                    </div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">Тест: Механика</div>
+                        <div class="lecture-desc">20 вопросов • Кинематика и Динамика</div>
+                    </div>
+                    <i data-feather="play-circle" class="lecture-arrow"></i>
+                </li>
+
+                <!-- 2. Relativity -->
+                <li class="lecture-item" onclick="openTask('relativity_quiz.js')">
+                    <div class="lecture-icon-box"
+                        style="color: #6366f1; border-color: #6366f1; background: rgba(99, 102, 241, 0.1);">
+                        <i data-feather="clock"></i>
+                    </div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">Тест: СТО</div>
+                        <div class="lecture-desc">15 вопросов • Релятивистская механика</div>
+                    </div>
+                    <i data-feather="play-circle" class="lecture-arrow"></i>
+                </li>
+
+                <!-- 3. MKT -->
+                <li class="lecture-item" onclick="openTask('mkt_quiz.js')">
+                    <div class="lecture-icon-box"
+                        style="color: #14b8a6; border-color: #14b8a6; background: rgba(20, 184, 166, 0.1);">
+                        <i data-feather="wind"></i>
+                    </div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">Тест: МКТ и Газы</div>
+                        <div class="lecture-desc">15 вопросов • Изопроцессы</div>
+                    </div>
+                    <i data-feather="play-circle" class="lecture-arrow"></i>
+                </li>
+
+                <!-- 4. Thermodynamics -->
+                <li class="lecture-item" onclick="openTask('thermodynamics_quiz.js')">
+                    <div class="lecture-icon-box"
+                        style="color: var(--accent-purple); border-color: var(--accent-purple); background: rgba(139, 92, 246, 0.1);">
+                        <i data-feather="help-circle"></i>
+                    </div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">Тест: Термодинамика</div>
+                        <div class="lecture-desc">25 вопросов • Базовый уровень</div>
+                    </div>
+                    <i data-feather="play-circle" class="lecture-arrow"></i>
+                </li>
+
+                <!-- 5. Electrodynamics -->
+                <li class="lecture-item" onclick="openTask('electromagnetism_quiz.js')">
+                    <div class="lecture-icon-box"
+                        style="color: #f59e0b; border-color: #f59e0b; background: rgba(245, 158, 11, 0.1);">
+                        <i data-feather="zap"></i>
+                    </div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">Тест: Электродинамика</div>
+                        <div class="lecture-desc">30 вопросов • Поле и Волны</div>
+                    </div>
+                    <i data-feather="play-circle" class="lecture-arrow"></i>
+                </li>
+
+                <!-- 6. Optics -->
+                <li class="lecture-item" onclick="openTask('optics_quiz.js')">
+                    <div class="lecture-icon-box"
+                        style="color: #10b981; border-color: #10b981; background: rgba(16, 185, 129, 0.1);">
+                        <i data-feather="sun"></i>
+                    </div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">Тест: Оптика</div>
+                        <div class="lecture-desc">15 вопросов • Геометрическая и Волновая</div>
+                    </div>
+                    <i data-feather="play-circle" class="lecture-arrow"></i>
+                </li>
+
+                <!-- 7. Quantum Physics -->
+                <li class="lecture-item" onclick="openTask('quantum_quiz.js')">
+                    <div class="lecture-icon-box"
+                        style="color: #ec4899; border-color: #ec4899; background: rgba(236, 72, 153, 0.1);">
+                        <i data-feather="cpu"></i>
+                    </div>
+                    <div class="lecture-info">
+                        <div class="lecture-title">Тест: Квантовая физика</div>
+                        <div class="lecture-desc">15 вопросов • Фотоэффект и Атом</div>
+                    </div>
+                    <i data-feather="play-circle" class="lecture-arrow"></i>
+                </li>
+            </ul>
+        </section>
+
+
+
+        <!-- Profile View -->
+        <section id="profile-view" class="hidden" style="text-align: center; padding-top: 60px;">
+            <div
+                style="width: 80px; height: 80px; background: rgba(239, 68, 68, 0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px auto; border: 1px solid rgba(239, 68, 68, 0.3);">
+                <i data-feather="lock" style="width: 40px; height: 40px; color: #ef4444;"></i>
+            </div>
+            <h1 style="font-size: 24px; margin-bottom: 16px; color: #fff;">Профиль недоступен</h1>
+            <p
+                style="font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, 0.8); max-width: 300px; margin: 0 auto;">
+                Профиль недоступен, так как Гогия Адамур отказался лететь с дядей Эпштейном на его частный остров.
+            </p>
+        </section>
+
+        <!-- Task/Quiz Player (Hidden by default) -->
+        <div id="task-player" class="hidden"
+            style="position:fixed; top:0; left:0; width:100%; height:100%; background: var(--bg-dark); z-index:2000; padding:24px; overflow-y:auto;">
+            <!-- Inject via JS -->
+        </div>
+
+        <!-- Reader View -->
+        <section id="lecture-reader" class="lecture-view">
+            <header class="reader-header">
+                <button class="back-btn" onclick="showLectures()">
+                    <i data-feather="arrow-left" style="width:20px; height:20px;"></i>
+                </button>
+                <div class="reader-header-title" id="reader-title">Лекция</div>
+            </header>
+            <div id="lecture-body" class="lecture-reader-content">
+                <!-- Content goes here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Dock Navigation -->
+    <nav>
+        <button id="nav-lectures" class="active" onclick="switchTab('lectures')">
+            <span class="icon"><i data-feather="book-open"></i></span>
+            <span class="label">Лекции</span>
+        </button>
+        <button id="nav-tasks" onclick="switchTab('tasks')">
+            <span class="icon"><i data-feather="check-square"></i></span>
+            <span class="label">Задания</span>
+        </button>
+        <!-- Added a "Settings" or "Profile" placeholder for balance in the dock -->
+        <button id="nav-profile" onclick="switchTab('profile')">
+            <span class="icon"><i data-feather="user"></i></span>
+            <span class="label">Профиль</span>
+        </button>
+    </nav>
+
+    <script src="script.js"></script>
+    <script>
+        // Init feather icons
+        feather.replace();
+    </script>
+</body>
+
+</html>
